@@ -2,201 +2,112 @@
 
 **Laboratório virtual para aprendizagem prática de comandos e administração básica do Linux.**
 
-O Linux Learning Lab é um projeto educacional que tem como objetivo proporcionar um ambiente controlado e interativo para o ensino e a prática de comandos Linux através do terminal.
-
-Desenvolvido utilizando Ubuntu Server e Oracle VirtualBox, o laboratório disponibiliza cenários de aprendizagem com arquivos, diretórios e atividades práticas que permitem aos alunos desenvolver habilidades de navegação, criação, organização e gerenciamento de arquivos no sistema operacional Linux.
-
-O ambiente foi projetado para ser reutilizável, automatizado, seguro e facilmente distribuído por meio de máquinas virtuais independentes.
-
----
+O Linux Learning Lab é um projeto educacional que proporciona um ambiente controlado para aprender Linux pelo terminal. O projeto está sendo desenvolvido de forma incremental, começando por atividades executáveis antes da automação completa da máquina virtual.
 
 ## 🎯 Objetivos
 
-- Proporcionar experiência prática com o terminal Linux.
-- Ensinar comandos básicos e intermediários.
+- Ensinar comandos Linux por meio de desafios práticos.
 - Desenvolver habilidades de gerenciamento de arquivos e diretórios.
-- Introduzir conceitos de usuários, grupos e permissões.
-- Estimular a resolução de problemas por meio de atividades práticas.
-- Automatizar a preparação e recuperação do ambiente.
-- Permitir o acompanhamento individual do desempenho dos alunos.
+- Introduzir usuários, grupos e permissões.
+- Automatizar a preparação, verificação e recuperação das atividades.
+- Permitir futuramente o acompanhamento individual dos estudantes.
 
-## ⚙️ Tecnologias utilizadas
+## ⚙️ Tecnologias previstas
 
 | Tecnologia | Finalidade |
 |---|---|
-| Ubuntu Server 24.04 LTS | Sistema operacional |
-| Oracle VirtualBox | Virtualização |
-| Bash | Desenvolvimento dos scripts |
-| Git | Controle de versão |
-| GitHub | Hospedagem do projeto |
-| Linux Permissions | Controle de acesso |
-| ACL | Gerenciamento avançado de permissões |
-| ShellCheck | Análise dos scripts |
+| Ubuntu Server 24.04 LTS | Sistema operacional-alvo |
+| Oracle VirtualBox | Virtualização planejada |
+| Bash | Scripts e ferramenta de controle |
+| Git e GitHub | Controle de versão |
+| ShellCheck | Análise estática dos scripts |
 
-## 🖥️ Arquitetura do laboratório
+## 🖥️ Modelo de laboratório planejado
 
-Cada participante receberá uma cópia independente da máquina virtual, contendo os mesmos cenários e atividades.
-
-O ambiente contará com três categorias de usuários:
-
-- **professor:** conta administrativa responsável pelo gerenciamento do laboratório.
-- **aluno:** conta neutra utilizada pelos participantes para executar as atividades.
-- **aluno01 até aluno20:** contas que representam os cenários de aprendizagem e possuem estruturas próprias de arquivos e diretórios.
-
-Os participantes não utilizarão diretamente as contas dos cenários. As atividades serão realizadas a partir da conta neutra, com acesso controlado aos diretórios correspondentes.
+Cada participante deverá receber uma cópia independente da máquina virtual. O modelo prevê uma conta neutra \`aluno\`, uma conta administrativa \`professor\` e cenários didáticos próprios. A criação e o isolamento dessas contas ainda não estão implementados.
 
 ## 📚 Conteúdo didático
 
-As atividades serão organizadas em níveis progressivos.
-
 | Nível | Conteúdo |
 |---|---|
-| 01 | Navegação e listagem de arquivos |
-| 02 | Criação de arquivos e diretórios |
+| 01 | Navegação, listagem, criação de diretórios e arquivos e cópia |
+| 02 | Criação e edição de arquivos |
 | 03 | Movimentação, cópia e remoção |
-| 04 | Localização e organização de arquivos |
+| 04 | Localização e organização |
 | 05 | Usuários, grupos e permissões |
 
-### Principais comandos trabalhados
+## 🚀 Primeira atividade — Primeiros passos
 
-```bash
-pwd
-ls
-cd
-mkdir
-touch
-mv
-cp
-rm
-rmdir
-cat
-find
-whoami
-chmod
-chown
-```
+A atividade 01 é o primeiro módulo funcional do projeto. Ela pratica \`pwd\`, \`ls\`, \`mkdir\`, \`touch\` e \`cp\`.
 
-## 🛠️ Comando personalizado: labctl
+### Requisitos
 
-O projeto contará com uma ferramenta própria de gerenciamento chamada `labctl`, desenvolvida em Bash.
+- Linux com Bash.
+- Git instalado.
+- Conta de usuário comum; não é necessário executar como root.
 
-Ela permitirá executar operações do laboratório diretamente pelo terminal.
+### Executar
 
-Exemplos de comandos planejados:
+Clone o repositório e entre na pasta:
 
-```bash
-labctl ajuda
-labctl status
-labctl versao
-labctl usuarios
-labctl atividades
-labctl iniciar 01
-labctl verificar 01
-labctl dicas 01
-labctl pontuacao
-labctl historico
-labctl restaurar 01
-```
+\`\`\`bash
+git clone https://github.com/jphs682/linux-learning-lab.git
+cd linux-learning-lab
+git switch feature/atividade-01
+\`\`\`
 
-Também serão disponibilizados comandos administrativos exclusivos para o professor.
+Prepare a área de trabalho:
 
-## 🔐 Segurança
+\`\`\`bash
+bash comandos/labctl iniciar 01
+\`\`\`
 
-A segurança será uma das características fundamentais do projeto.
+Leia o desafio em [Atividade 01 — Primeiros passos](atividades/01-primeiros-passos/README.md). Depois, confira seu resultado:
 
-Serão implementados:
+\`\`\`bash
+bash comandos/labctl verificar 01
+\`\`\`
 
-- Separação entre usuários administrativos e participantes.
-- Controle de acesso por permissões Linux.
-- Proteção dos arquivos originais das atividades.
-- Proteção dos scripts e configurações administrativas.
-- Separação entre arquivos de trabalho e resultados.
-- Restrição de privilégios administrativos.
-- Registro controlado das atividades.
-- Mecanismos de recuperação do ambiente.
+Comandos disponíveis nesta versão:
 
-## 📊 Acompanhamento das atividades
+\`\`\`bash
+bash comandos/labctl ajuda
+bash comandos/labctl versao
+bash comandos/labctl status
+bash comandos/labctl iniciar 01
+bash comandos/labctl verificar 01
+bash comandos/labctl dicas 01
+bash comandos/labctl restaurar 01
+\`\`\`
 
-O laboratório contará com verificadores automatizados capazes de avaliar os resultados obtidos pelos alunos.
+A área de trabalho é criada em \`~/linux-learning-lab/atividade-01\`. A restauração remove somente essa área gerenciada e pede confirmação.
 
-Funcionalidades planejadas:
+## 🔐 Segurança e limites atuais
 
-- Verificação automática das atividades.
-- Sistema de pontuação.
-- Dicas progressivas.
-- Histórico de atividades.
-- Relatórios individuais.
-- Relatório geral para o professor.
-- Distribuição aleatória de cenários.
+- Os comandos são executados como usuário comum; não use \`sudo\` para realizar a atividade.
+- A área de trabalho é criada com permissão restrita ao usuário.
+- O comando de restauração verifica um marcador próprio antes de remover a área de trabalho e pede confirmação.
+- O verificador avalia a estrutura final, não registra os comandos digitados nem a ordem de execução.
+- Esta etapa ainda não cria usuários Linux, não configura ACL, não implementa relatórios e não prepara a VM.
 
-## ♻️ Recuperação do ambiente
+## 🧪 Testes
 
-O projeto terá mecanismos para restaurar atividades individuais ou todo o laboratório.
+Consulte [Procedimento de teste manual da atividade 01](docs/teste-atividade-01.md).
 
-Exemplos:
+## 🗺️ Próximas etapas
 
-```bash
-labctl restaurar 01
-labctl professor restaurar-tudo
-```
-
-Também serão utilizados snapshots e backups da máquina virtual para facilitar a recuperação de situações inesperadas.
-
-## 📁 Estrutura do projeto
-
-Estrutura planejada do repositório:
-
-```text
-linux-learning-lab/
-├── README.md
-├── LICENSE
-├── .gitignore
-│
-├── docs/
-├── config/
-├── scripts/
-├── comandos/
-├── atividades/
-├── verificadores/
-├── modelos/
-├── testes/
-│
-└── .github/
-    └── workflows/
-```
-
-A estrutura será desenvolvida progressivamente durante a implementação.
-
-## 🚧 Estado do projeto
-
-**Versão atual:** Planejamento inicial (v0.1.0)
-
-O projeto encontra-se em fase de planejamento e estruturação.
-
-### Funcionalidades previstas
-
-- [ ] Preparação da máquina virtual Ubuntu Server.
-- [ ] Criação dos usuários principais.
-- [ ] Criação dos 20 cenários de aprendizagem.
-- [ ] Configuração das permissões.
-- [ ] Desenvolvimento do comando `labctl`.
-- [ ] Criação das atividades práticas.
-- [ ] Desenvolvimento dos verificadores.
-- [ ] Implementação do sistema de pontuação.
-- [ ] Implementação do histórico e relatórios.
-- [ ] Desenvolvimento dos scripts de recuperação.
-- [ ] Testes automatizados.
-- [ ] Preparação da máquina virtual para distribuição.
-
-## 🚀 Desenvolvimento
-
-O desenvolvimento será realizado de maneira incremental, priorizando a organização, a segurança, a documentação e a possibilidade de reconstruir o ambiente a partir do código-fonte.
-
-O Git será utilizado para controlar as alterações e manter o histórico de evolução do projeto.
+- [x] Criar a primeira atividade prática e seu verificador básico.
+- [x] Criar a primeira versão do comando \`labctl\`.
+- [ ] Testar a atividade em Ubuntu Server 24.04 LTS.
+- [ ] Adicionar testes automatizados e análise ShellCheck.
+- [ ] Implementar instalação e configuração da VM.
+- [ ] Criar contas e isolamento dos cenários.
+- [ ] Implementar acompanhamento, histórico e relatórios.
+- [ ] Preparar snapshots e distribuição das cópias da VM.
 
 ## 🎓 Finalidade educacional
 
-Este projeto foi concebido como uma ferramenta de apoio ao ensino de Sistemas Operacionais, com foco na utilização prática do Linux e no desenvolvimento de habilidades relacionadas à administração básica do sistema.
+Projeto de apoio ao ensino de Sistemas Operacionais, com foco na prática de Linux e na administração básica do sistema.
 
 ---
 
